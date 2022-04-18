@@ -96,9 +96,9 @@ public class Client extends SocketeerClient {
             System.out.println("[Server]: " + ((ReceiveEvent) event).getConnection());
         }
         
-        // This is called when a server closes or crashes
-        if (event instanceof ServerCloseEvent) {
-            System.out.println("Server closed.");
+        // This is called when a server closes the connection with a client
+        if (event instanceof ServerConnectionCloseEvent) {
+            System.out.println("Connection closed.");
         }
     }
 }
