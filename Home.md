@@ -1,5 +1,5 @@
 Welcome to the Socketeer wiki!
 
-[Documentation]()
+[Documentation](Documentation)
 
-[Examples]()
+[Examples](Examples)
