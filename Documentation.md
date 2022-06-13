@@ -11,10 +11,11 @@ public class Server extends SocketeerServer {
     }
 }
 ```
-To start the server, use the ``listen(port)`` method.
+To start the server, use the ``listen(port)`` method. You must also declare the buffer time. This is the time the server waits before firing an event. This value can be 0.
 ```java
 public class Server extends SocketeerServer {
     protected Server() throws UnknownHostException {
+        this.setBuffer(5); // Sets the buffer time
         this.listen(9000); // Starts the server on port 9000
     }
 
@@ -43,6 +44,7 @@ To connect to a server, use the ``connect(address, port)`` method. This method r
 ```java
 public class Client extends SocketeerClient {
     protected Client() throws IOException {
+        this.setBuffer(5);
         Connection connection = this.connect("localhost", 9000); // Connects to the server localhost:9000
     }
 
@@ -58,6 +60,7 @@ If you run the client and the server in the example above, it'll work, but nothi
 ```java
 public class Server extends SocketeerServer {
     protected Server() throws UnknownHostException {
+        this.setBuffer(5);
         this.listen(9000);
     }
 
@@ -86,6 +89,7 @@ On the client side, you can also have an event listener set up. Different events
 ```java
 public class Client extends SocketeerClient {
     protected Client() throws IOException {
+        this.setBuffer(5);
         Connection connection = this.connect("localhost", 9000);
     }
 
@@ -108,6 +112,7 @@ public class Client extends SocketeerClient {
 The server can send things to the client and the client can send things to the server using the ``send`` method. I'll have the client send a message to the server.
 ```java
 protected Client() throws IOException {
+        this.setBuffer(5);
   	Connection connection = this.connect("localhost", 9000);
   	connection.send("Hey, Server!"); // Sends a message to the server
 }
@@ -134,6 +139,7 @@ if (event instanceof ReceiveEvent) {
 To anticipate a response and override ``ReceivedEvent``, we can use the ``nextIn`` method.
 ```java
 protected Client() throws IOException {
+    this.setBuffer(5);
     Connection connection = this.connect("localhost", 9000);
     connection.send("Hey, Server!");
     connection.nextIn(new Queueable() {
@@ -149,6 +155,7 @@ protected Client() throws IOException {
 We can close the connection after we got the response.
 ```java
 protected Client() throws IOException {
+    this.setBuffer(5);
     Connection connection = this.connect("localhost", 9000);
     connection.send("Hey, Server!");
     connection.nextIn(new Queueable() {
